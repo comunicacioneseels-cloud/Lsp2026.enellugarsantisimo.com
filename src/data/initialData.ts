@@ -384,7 +384,7 @@ export const newPrograms2026: NewProgram2026[] = [
       'Marketing comercial y ventas a visitantes de Cartagena',
       'Acompañamiento y capital semilla para proyectos destacados',
     ],
-    status: 'Lanzamiento 2026',
+    status: 'Lanzamiento 2027',
     images: [
       {
         src: '/assets/aistudio/IMG_1303.jpg',
@@ -469,7 +469,7 @@ export const newPrograms2026: NewProgram2026[] = [
       'Navegación segura, internet productivo y herramientas digitales',
       'Apertura a trabajos remotos y crecimiento profesional',
     ],
-    status: 'Lanzamiento 2026',
+    status: 'Lanzamiento 2027',
     images: [
       {
         src: '/assets/aistudio/tutora_refuerzo_escolar.jpg',
@@ -523,7 +523,7 @@ export const strategicProjects: StrategicProject[] = [
     status: 'Planeado',
     fundingTargetUSD: 6000,
     description:
-      'Adecuación de un aula digital equipada con computadores, conectividad satelital estable y pantallas interactivas para los nuevos programas de 2026.',
+      'Adecuación de un aula digital equipada con computadores, conectividad satelital estable y pantallas interactivas para los nuevos programas de 2027.',
   },
   {
     id: 'aulas-refuerzo',
@@ -623,7 +623,7 @@ export const subscriptionPlans: SubscriptionPlan[] = [
     periodicity: 'mensual',
     color: '#321078',
     purpose:
-      'Financia acceso a aulas de cómputo, conectividad y preparación para los nuevos programas tecnológicos de 2026.',
+      'Financia acceso a aulas de cómputo, conectividad y preparación para los nuevos programas tecnológicos de 2027.',
     highlights: [
       'Horas de formación en sistemas e inglés',
       'Mantenimiento de equipos de cómputo',

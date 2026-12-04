@@ -21,10 +21,10 @@ export const TRANSLATIONS: Record<string, string> = {
   '↳ Programas Actuales (1 a 7)': '↳ Current Programs (1 to 7)',
   'Los 7 programas en operación': 'The 7 active programs in operation',
   'Nuevos Programas': 'New Programs',
-  'Nuevos Programas (2026)': 'New Programs (2026)',
-  '↳ Nuevos programas (2026)': '↳ New programs (2026)',
-  'NUEVOS PROGRAMAS PARA 2026': 'NEW PROGRAMS FOR 2026',
-  'Lanzamiento e innovación 2026': '2026 Launch & Innovation',
+  'Nuevos Programas (2027)': 'New Programs (2027)',
+  '↳ Nuevos programas (2027)': '↳ New programs (2027)',
+  'NUEVOS PROGRAMAS PARA 2027': 'NEW PROGRAMS FOR 2027',
+  'Lanzamiento e innovación 2027': '2027 Launch & Innovation',
   'PROYECTOS': 'PROJECTS',
   'Proyectos': 'Projects',
   'Proyectos & Auditorio': 'Projects & Auditorium',
@@ -280,10 +280,10 @@ export const TRANSLATIONS: Record<string, string> = {
   'Jornadas de expresión corporal, alegría y bienestar integral frente a la bahía de Bocachica':
     'Sessions of physical expression, joy, and holistic well-being facing Bocachica Bay',
   'Innovación y Futuro': 'Innovation & Future',
-  '¿Quieres conocer los nuevos programas para 2026?': 'Want to discover the new programs for 2026?',
+  '¿Quieres conocer los nuevos programas para 2027?': 'Want to discover the new programs for 2027?',
   'Descubre nuestras iniciativas proyectadas de formación técnica virtual, cursos de sistemas, inglés aplicado y emprendimiento comunitario en la isla.':
     'Discover our projected initiatives in virtual technical training, computer courses, applied English, and community entrepreneurship on the island.',
-  'Ver Nuevos Programas 2026': 'View New Programs 2026',
+  'Ver Nuevos Programas 2027': 'View New Programs 2027',
 
   // Program Titles & Categories
   'Refuerzo Académico': 'Academic Reinforcement',
@@ -477,12 +477,12 @@ export const TRANSLATIONS: Record<string, string> = {
     'Community training with parents and caregivers on healthy boundaries, respect, and family restoration.',
 
   // =========================================================================
-  // 5. NUEVOS PROGRAMAS 2026 PAGE & DATA
+  // 5. NUEVOS PROGRAMAS 2027 PAGE & DATA
   // =========================================================================
-  'PLAN ESTRATÉGICO 2026': '2026 STRATEGIC PLAN',
+  'PLAN ESTRATÉGICO 2027': '2027 STRATEGIC PLAN',
   'NUEVOS PROGRAMAS': 'NEW PROGRAMS',
-  'PARA 2026': 'FOR 2026',
-  'Nuestro plan estratégico 2026 busca': 'Our 2026 strategic plan seeks to',
+  'PARA 2027': 'FOR 2027',
+  'Nuestro plan estratégico 2027 busca': 'Our 2027 strategic plan seeks to',
   'ampliar el impacto y generar oportunidades reales de movilidad social':
     'expand impact and generate real opportunities for social mobility',
   'Toca cualquiera de los 3 cuadros para abrir su pop-up con 4 imágenes:':
@@ -490,7 +490,7 @@ export const TRANSLATIONS: Record<string, string> = {
   'Bocachica en Movimiento': 'Bocachica in Motion',
   'Energía, vitalidad y esperanza de futuro para la niñez insular':
     'Energy, vitality, and hope for the future of island children',
-  'Programas Proyectados 2026': 'Projected Programs 2026',
+  'Programas Proyectados 2027': 'Projected Programs 2027',
   'Nuevas áreas formativas de emprendimiento, tecnología y habilidades digitales diseñadas para la comunidad de Bocachica.':
     'New training areas in entrepreneurship, technology, and digital skills designed for the Bocachica community.',
   'Programa Proyectado': 'Projected Program',

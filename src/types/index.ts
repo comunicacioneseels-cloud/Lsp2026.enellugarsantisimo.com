@@ -45,7 +45,7 @@ export interface NewProgram2026 {
   bulletPoints: string[];
   description: string;
   opportunities: string[];
-  status: 'Lanzamiento 2026' | 'Fase de equipamiento' | 'Convocatoria abierta';
+  status: 'Lanzamiento 2027' | 'Fase de equipamiento' | 'Convocatoria abierta';
   images: ProgramImage[];
 }
 

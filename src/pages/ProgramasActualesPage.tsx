@@ -313,7 +313,7 @@ export const ProgramasActualesPage: React.FC = () => {
         </section>
 
         {/* ========================================================================= */}
-        {/* BANNER ENLACE A NUEVOS PROGRAMAS 2026                                     */}
+        {/* BANNER ENLACE A NUEVOS PROGRAMAS 2027                                     */}
         {/* ========================================================================= */}
         <div className="p-8 bg-[#241F3C] rounded-3xl border border-white/10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="max-w-xl">
@@ -321,7 +321,7 @@ export const ProgramasActualesPage: React.FC = () => {
               Innovación y Futuro
             </span>
             <h4 className="font-sans font-black text-2xl text-white mt-1">
-              ¿Quieres conocer los nuevos programas para 2026?
+              ¿Quieres conocer los nuevos programas para 2027?
             </h4>
             <p className="text-xs sm:text-sm text-white/80 mt-1 leading-relaxed">
               Descubre nuestras iniciativas proyectadas de formación técnica virtual, cursos de sistemas, inglés aplicado y emprendimiento comunitario en la isla.
@@ -332,7 +332,7 @@ export const ProgramasActualesPage: React.FC = () => {
             onClick={() => navigateToPage('nuevos-programas')}
             className="inline-flex items-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-bold text-[#181528] bg-[#00D014] hover:bg-[#00b512] rounded-xl transition-all cursor-pointer whitespace-nowrap shadow-lg active:scale-95"
           >
-            <span>Ver Nuevos Programas 2026</span>
+            <span>Ver Nuevos Programas 2027</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

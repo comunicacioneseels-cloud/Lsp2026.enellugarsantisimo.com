@@ -59,7 +59,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <button onClick={() => handleNav('nuevos-programas')} className="hover:text-white transition-colors cursor-pointer text-left">
-                  Nuevos Programas (2026)
+                  Nuevos Programas (2027)
                 </button>
               </li>
               <li>

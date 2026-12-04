@@ -112,7 +112,7 @@ export const Navbar: React.FC = () => {
                 >
                   <div>
                     <span className="block text-sm">Nuevos Programas</span>
-                    <span className="text-[11px] font-normal text-white/60">Lanzamiento e innovación 2026</span>
+                    <span className="text-[11px] font-normal text-white/60">Lanzamiento e innovación 2027</span>
                   </div>
                   <span className="text-white/40">↳</span>
                 </button>
@@ -257,7 +257,7 @@ export const Navbar: React.FC = () => {
                 currentPage === 'nuevos-programas' ? 'bg-white/15 text-[#00E51B] font-bold' : 'text-white/70'
               }`}
             >
-              ↳ Nuevos programas (2026)
+              ↳ Nuevos programas (2027)
             </button>
           </div>
 

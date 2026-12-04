@@ -69,18 +69,18 @@ export const NuevosProgramasPage: React.FC = () => {
           <span>/</span>
           <span className="text-white/40">PROGRAMAS</span>
           <span>/</span>
-          <span className="text-[#00D014] font-semibold">NUEVOS PROGRAMAS PARA 2026</span>
+          <span className="text-[#00D014] font-semibold">NUEVOS PROGRAMAS PARA 2027</span>
         </div>
       </div>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-12">
         
         {/* ========================================================================= */}
-        {/* HEADER HERO SEGÚN LA MAQUETA 4 (NUEVOS PROGRAMAS PARA 2026 + FOTO DERECHA) */}
+        {/* HEADER HERO SEGÚN LA MAQUETA 4 (NUEVOS PROGRAMAS PARA 2027 + FOTO DERECHA) */}
         {/* ========================================================================= */}
         <section
           className="bg-[#241F3C] rounded-3xl border border-white/10 p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden"
-          aria-label="Presentación de Nuevos Programas 2026"
+          aria-label="Presentación de Nuevos Programas 2027"
         >
           {/* Resplandor ambiental de fondo */}
           <div
@@ -95,18 +95,18 @@ export const NuevosProgramasPage: React.FC = () => {
               
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-[#00D014]">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>PLAN ESTRATÉGICO 2026</span>
+                <span>PLAN ESTRATÉGICO 2027</span>
               </div>
 
               <div>
                 <h1 className="font-sans font-black text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-[#00D014] leading-[1.05]">
                   NUEVOS PROGRAMAS<br />
-                  PARA 2026
+                  PARA 2027
                 </h1>
               </div>
 
               <p className="text-white text-base sm:text-lg leading-relaxed max-w-xl font-normal">
-                Nuestro plan estratégico 2026 busca <strong className="font-bold text-white">ampliar el impacto y generar oportunidades reales de movilidad social</strong>.
+                Nuestro plan estratégico 2027 busca <strong className="font-bold text-white">ampliar el impacto y generar oportunidades reales de movilidad social</strong>.
               </p>
             </div>
 
@@ -158,11 +158,11 @@ export const NuevosProgramasPage: React.FC = () => {
         {/* ========================================================================= */}
         {/* COMPOSICIÓN 2x2 SEGÚN LA MAQUETA 4: 3 CUADROS DE COLORES + 1 FOTO EN DEVOCIÓN */}
         {/* ========================================================================= */}
-        <section aria-label="Nuevos programas de formación y capacidades 2026">
+        <section aria-label="Nuevos programas de formación y capacidades 2027">
           
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <h2 className="font-sans font-black text-2xl sm:text-3xl uppercase tracking-tight text-white">
-              Programas Proyectados 2026
+              Programas Proyectados 2027
             </h2>
             <p className="text-xs sm:text-sm text-white/70 mt-2">
               Nuevas áreas formativas de emprendimiento, tecnología y habilidades digitales diseñadas para la comunidad de Bocachica.
@@ -205,7 +205,7 @@ export const NuevosProgramasPage: React.FC = () => {
 
                 <div className="pt-6 mt-6 border-t border-white/20 flex items-center justify-between text-white text-xs font-semibold opacity-90">
                   <span>En etapa de formulación y equipamiento</span>
-                  <span className="font-bold">2026</span>
+                  <span className="font-bold">2027</span>
                 </div>
               </div>
             )}
@@ -244,7 +244,7 @@ export const NuevosProgramasPage: React.FC = () => {
 
                 <div className="pt-6 mt-6 border-t border-white/20 flex items-center justify-between text-white text-xs font-semibold opacity-90">
                   <span>En etapa de formulación y equipamiento</span>
-                  <span className="font-bold">2026</span>
+                  <span className="font-bold">2027</span>
                 </div>
               </div>
             )}
@@ -283,7 +283,7 @@ export const NuevosProgramasPage: React.FC = () => {
 
                 <div className="pt-6 mt-6 border-t border-white/20 flex items-center justify-between text-white text-xs font-semibold opacity-90">
                   <span>En etapa de formulación y equipamiento</span>
-                  <span className="font-bold">2026</span>
+                  <span className="font-bold">2027</span>
                 </div>
               </div>
             )}

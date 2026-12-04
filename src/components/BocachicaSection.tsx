@@ -12,7 +12,7 @@ export const BocachicaSection: React.FC = () => {
       color: '#FF8A00',
       description:
         'La economía local depende principalmente de la pesca artesanal y actividades turísticas de temporada. Existe una urgente necesidad de diversificar las fuentes de ingresos, capacitar a los jóvenes en oficios técnicos y respaldar emprendimientos comunitarios autosostenibles.',
-      editableNote: 'Sector prioritario para los nuevos programas de 2026',
+      editableNote: 'Sector prioritario para los nuevos programas de 2027',
     },
     {
       title: 'Educación y formación',

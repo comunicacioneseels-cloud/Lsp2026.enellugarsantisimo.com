@@ -79,7 +79,7 @@ export const InitialVideoModal: React.FC = () => {
         <div className="relative w-full aspect-video bg-black">
           <iframe
             className="w-full h-full"
-            src="https://www.youtube.com/embed/Ug_BA9fihEI?autoplay=1&rel=0&modestbranding=1"
+            src="https://www.youtube.com/embed/L4O6EyDXQws?autoplay=1&rel=0&modestbranding=1"
             title="Lives Saved Project Video Oficial"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
