@@ -10,6 +10,7 @@ import {
   Anchor,
   ShieldCheck,
   Phone,
+  Globe,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
@@ -49,16 +50,19 @@ export const ApoyanosPage: React.FC = () => {
             <span className="text-[#FF6B5E] font-semibold">APÓYANOS</span>
           </div>
 
-          <a
-            href={donationUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FF6B5E] hover:bg-[#ff5747] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all"
+          <button
+            type="button"
+            onClick={() =>
+              document
+                .getElementById('canales-donacion')
+                ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+            }
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FF6B5E] hover:bg-[#ff5747] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all cursor-pointer"
           >
             <Heart className="w-3.5 h-3.5 fill-white" />
             <span>Donar Ahora</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+          </button>
         </div>
       </section>
 
@@ -124,7 +128,10 @@ export const ApoyanosPage: React.FC = () => {
             </div>
 
             {/* LISTA VERTICAL DE CANALES CONECTADOS CON LÍNEA DISCONTINUA */}
-            <div className="relative pl-14 sm:pl-16 space-y-7 sm:space-y-8 pt-6 pb-4 bg-white/80 sm:bg-transparent backdrop-blur-xs sm:backdrop-blur-none rounded-2xl p-4 sm:p-0">
+            <div
+              id="canales-donacion"
+              className="relative pl-14 sm:pl-16 space-y-7 sm:space-y-8 pt-6 pb-4 bg-white/80 sm:bg-transparent backdrop-blur-xs sm:backdrop-blur-none rounded-2xl p-4 sm:p-0"
+            >
               
               {/* Línea vertical discontinua conectora */}
               <div
@@ -140,7 +147,7 @@ export const ApoyanosPage: React.FC = () => {
 
                 <div>
                   <h2 className="font-sans font-bold text-base sm:text-lg text-[#181534]">
-                    Zelle
+                    Zelle · Estados Unidos
                   </h2>
                   
                   <div className="flex items-center gap-3 mt-0.5">
@@ -177,7 +184,7 @@ export const ApoyanosPage: React.FC = () => {
 
                 <div>
                   <h2 className="font-sans font-bold text-base sm:text-lg text-[#181534]">
-                    Cuenta de ahorros Bancolombia
+                    Cuenta de ahorros Bancolombia · Colombia
                   </h2>
 
                   <div className="flex items-center gap-3 mt-0.5">
@@ -209,7 +216,32 @@ export const ApoyanosPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* CANAL 3: DONA CON TARJETA DE DÉBITO O CRÉDITO */}
+              {/* CANAL 3: DESDE LA UNIÓN EUROPEA O ESPAÑA */}
+              <div className="relative group">
+                <div className="absolute -left-[56px] sm:-left-[64px] top-0 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FF6554] text-white flex items-center justify-center shadow-md">
+                  <Globe className="w-5 h-5 sm:w-6 sm:h-6" />
+                </div>
+
+                <div>
+                  <h2 className="font-sans font-bold text-base sm:text-lg text-[#181534]">
+                    Desde la Unión Europea o España
+                  </h2>
+                  <p className="text-xs sm:text-sm text-stone-600 mt-0.5 font-normal">
+                    Aportes y transferencias internacionales desde Europa y España.
+                  </p>
+                  <a
+                    href={organizationInfo.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#FF6554] hover:underline mt-1"
+                  >
+                    <span>Solicitar datos para transferencia</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              {/* CANAL 4: DONA CON TARJETA DE DÉBITO O CRÉDITO */}
               <div className="relative group pt-1">
                 <div className="absolute -left-[56px] sm:-left-[64px] top-1.5 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FF6554] text-white flex items-center justify-center shadow-md">
                   <CreditCard className="w-5 h-5 sm:w-6 sm:h-6" />

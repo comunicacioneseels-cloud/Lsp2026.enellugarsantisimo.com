@@ -78,16 +78,15 @@ export const PlanesSuscripcionPage: React.FC = () => {
             <span className="text-[#FF6B5E] font-semibold">PLANES DE SUSCRIPCIÓN</span>
           </div>
 
-          <a
-            href={donationUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FF6B5E] hover:bg-[#ff5747] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all"
+          <button
+            type="button"
+            onClick={() => navigateToPage('apoyanos')}
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FF6B5E] hover:bg-[#ff5747] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all cursor-pointer"
           >
             <Heart className="w-3.5 h-3.5 fill-white" />
             <span>Donar Ahora</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+          </button>
         </div>
       </section>
 

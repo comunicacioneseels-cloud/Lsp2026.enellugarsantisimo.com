@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -6,9 +6,12 @@ import {
   ArrowRight,
   ArrowUpRight,
   Heart,
+  X,
+  Images,
 } from 'lucide-react';
-import { useApp, OFFICIAL_DONATION_URL } from '../context/AppContext';
+import { useApp } from '../context/AppContext';
 import { ImageLightbox } from '../components/ImageLightbox';
+import { setGoogleLanguage } from '../utils/translate';
 import regeneratedBoyPrayerImg from '../assets/images/regenerated_image_1794116230391.jpg';
 import regeneratedBiblicalTeachingImg from '../assets/images/regenerated_image_1794601753122.jpg';
 
@@ -22,25 +25,30 @@ interface SlideImage {
 }
 
 export const IniciativaSocialPage: React.FC = () => {
-  const { navigateToPage } = useApp();
+  const { navigateToPage, language } = useApp();
 
   // Active pillar selection for the 4 button bars
   const [activePillar, setActivePillar] = useState<PillarType>('educacion');
 
+  // Pop-up modal state for pillar photo gallery
+  const [isPillarModalOpen, setIsPillarModalOpen] = useState(false);
+
   // Slider state
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
 
-  // Lightbox modal state
+  // Lightbox modal state (supports either single static photo or navigating active pillar slides)
   const [lightboxData, setLightboxData] = useState<{
     isOpen: boolean;
     src: string;
     alt: string;
     caption: string;
+    slideIndex: number | null;
   }>({
     isOpen: false,
     src: '',
     alt: '',
     caption: '',
+    slideIndex: null,
   });
 
   const openLightbox = (src: string, alt: string, caption: string) => {
@@ -49,11 +57,12 @@ export const IniciativaSocialPage: React.FC = () => {
       src,
       alt,
       caption,
+      slideIndex: null,
     });
   };
 
   const closeLightbox = () => {
-    setLightboxData((prev) => ({ ...prev, isOpen: false }));
+    setLightboxData((prev) => ({ ...prev, isOpen: false, slideIndex: null }));
   };
 
   // 1. EJE EDUCACIÓN (4 IMÁGENES EXACTAS DE LA MAQUETA Y REGISTRO)
@@ -185,17 +194,97 @@ export const IniciativaSocialPage: React.FC = () => {
   const slides = getActiveSlides();
   const currentSlide = slides[currentSlideIndex] || slides[0];
 
-  const handlePillarChange = (pillar: PillarType, scrollToGallery = true) => {
+  const pillarMeta: Record<
+    PillarType,
+    {
+      number: number;
+      label: string;
+      focusTitle: string;
+      color: string;
+      headerBg: string;
+      icon: string;
+      summary: string;
+      badge: string;
+    }
+  > = {
+    educacion: {
+      number: 1,
+      label: 'EDUCACIÓN',
+      focusTitle: 'Enfoque Educativo y Refuerzo Escolar',
+      color: '#00D014',
+      headerBg: 'linear-gradient(135deg, #009B10 0%, #00C414 100%)',
+      icon: '/assets/icons/icono_barra_educacion.svg',
+      summary:
+        'Refuerzo escolar semanal, tutorías de lectura, matemáticas y materiales pedagógicos continuos en Bocachica.',
+      badge: `${educacionSlides.length} Fotos de Educación`,
+    },
+    familia: {
+      number: 2,
+      label: 'FAMILIA',
+      focusTitle: 'Enfoque Familiar y Protección del Hogar',
+      color: '#7000FF',
+      headerBg: 'linear-gradient(135deg, #5600C7 0%, #7000FF 100%)',
+      icon: '/assets/icons/icono_barra_familia.svg',
+      summary:
+        'Hermanos protegidos en el hogar, madres recibiendo mercado familiar, padres presentes a la mesa y talleres comunitarios.',
+      badge: `${familiaSlides.length} Fotos de Familias`,
+    },
+    bienestar: {
+      number: 3,
+      label: 'BIENESTAR',
+      focusTitle: 'Enfoque de Bienestar y Recreación',
+      color: '#FF5A00',
+      headerBg: 'linear-gradient(135deg, #D94B00 0%, #FF5A00 100%)',
+      icon: '/assets/icons/icono_barra_bienestar.svg',
+      summary:
+        'Niños saltando y bailando con brazos en alto, dinámicas recreativas y espacios seguros de alegría y salud física.',
+      badge: `${bienestarSlides.length} Fotos de Niños Saltando`,
+    },
+    fe: {
+      number: 4,
+      label: 'FE',
+      focusTitle: 'Enfoque Espiritual y Valores de Fe',
+      color: '#241F3C',
+      headerBg: 'linear-gradient(135deg, #1B1730 0%, #2B244A 100%)',
+      icon: '/assets/icons/icono_barra_fe.svg',
+      summary:
+        'Niños en oración comunitaria, devoción sincera con manitas juntas, alabanza con música e instrucción en la Palabra.',
+      badge: `${feSlides.length} Fotos de Niños Orando`,
+    },
+  };
+
+  const activeMeta = pillarMeta[activePillar];
+
+  const handlePillarChange = (pillar: PillarType, openPopup = true) => {
     setActivePillar(pillar);
     setCurrentSlideIndex(0);
-    if (scrollToGallery) {
-      setTimeout(() => {
-        const el = document.getElementById('galeria-eje');
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 50);
+    if (openPopup) {
+      setIsPillarModalOpen(true);
     }
+  };
+
+  const openGalleryLightbox = (index: number) => {
+    const slide = slides[index] || slides[0];
+    setCurrentSlideIndex(index);
+    setLightboxData({
+      isOpen: true,
+      src: slide.src,
+      alt: slide.alt,
+      caption: `${slide.title} — ${slide.caption}`,
+      slideIndex: index,
+    });
+  };
+
+  const handleLightboxPrev = () => {
+    if (lightboxData.slideIndex === null) return;
+    const prevIdx = (lightboxData.slideIndex - 1 + slides.length) % slides.length;
+    openGalleryLightbox(prevIdx);
+  };
+
+  const handleLightboxNext = () => {
+    if (lightboxData.slideIndex === null) return;
+    const nextIdx = (lightboxData.slideIndex + 1) % slides.length;
+    openGalleryLightbox(nextIdx);
   };
 
   const nextSlide = () => {
@@ -205,6 +294,24 @@ export const IniciativaSocialPage: React.FC = () => {
   const prevSlide = () => {
     setCurrentSlideIndex((prev) => (prev - 1 + slides.length) % slides.length);
   };
+
+  useEffect(() => {
+    if (!isPillarModalOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !lightboxData.isOpen) {
+        setIsPillarModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isPillarModalOpen, lightboxData.isOpen]);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      setGoogleLanguage(language);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [isPillarModalOpen, activePillar, currentSlideIndex, lightboxData.isOpen, language]);
 
   return (
     <div className="bg-[#181528] text-white min-h-screen">
@@ -216,7 +323,251 @@ export const IniciativaSocialPage: React.FC = () => {
         imageSrc={lightboxData.src}
         imageAlt={lightboxData.alt}
         caption={lightboxData.caption}
+        onPrev={lightboxData.slideIndex !== null ? handleLightboxPrev : undefined}
+        onNext={lightboxData.slideIndex !== null ? handleLightboxNext : undefined}
+        counterText={
+          lightboxData.slideIndex !== null
+            ? `${lightboxData.slideIndex + 1} / ${slides.length}`
+            : undefined
+        }
       />
+
+      {/* Pop-up modal interactivo para los 4 ejes (Educación, Familia, Bienestar, Fe) */}
+      {isPillarModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200"
+          onClick={() => setIsPillarModalOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pillar-modal-title"
+        >
+          <div
+            className="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-stone-200 text-[#1E1B2E] flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header con el color del eje y máxima visibilidad del enfoque */}
+            <div
+              className="p-6 sm:p-8 text-white relative rounded-t-3xl transition-colors"
+              style={{ background: activeMeta.headerBg }}
+            >
+              <button
+                type="button"
+                onClick={() => setIsPillarModalOpen(false)}
+                className="absolute top-5 right-5 p-2 rounded-full bg-black/30 hover:bg-black/50 text-white transition-colors cursor-pointer focus:outline-none"
+                aria-label="Cerrar ventana"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="flex flex-wrap items-center gap-2.5 mb-2.5 pr-10">
+                <img
+                  src={activeMeta.icon}
+                  alt={activeMeta.label}
+                  className="w-9 h-9 shrink-0 drop-shadow-md"
+                />
+                <span className="px-3 py-1 rounded-full bg-black/25 border border-white/25 text-[11px] uppercase tracking-widest font-extrabold text-white">
+                  ENFOQUE {activeMeta.number} DE 4 · EJE DE ACCIÓN
+                </span>
+              </div>
+
+              <h3
+                id="pillar-modal-title"
+                className="font-sans text-3xl sm:text-5xl font-black mt-1 text-white tracking-tight drop-shadow-sm"
+              >
+                {activeMeta.label}
+              </h3>
+
+              <p className="mt-1 text-sm sm:text-base font-bold text-white/95">
+                {activeMeta.focusTitle}
+              </p>
+
+              <p className="mt-1.5 text-xs sm:text-sm text-white/90 leading-relaxed max-w-xl font-medium">
+                {activeMeta.summary}
+              </p>
+
+              {/* Pestañas rápidas para visibilizar y cambiar entre los 4 enfoques */}
+              <div className="mt-4 pt-3.5 border-t border-white/20 flex flex-wrap gap-2">
+                {(['educacion', 'familia', 'bienestar', 'fe'] as PillarType[]).map((key) => {
+                  const meta = pillarMeta[key];
+                  const isCurrent = activePillar === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => {
+                        setActivePillar(key);
+                        setCurrentSlideIndex(0);
+                      }}
+                      className={`px-3 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer ${
+                        isCurrent
+                          ? 'bg-white text-[#181528] shadow-md scale-[1.03]'
+                          : 'bg-black/25 text-white/90 hover:bg-black/40 border border-white/20'
+                      }`}
+                    >
+                      {meta.number}. {meta.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Cuerpo del Pop-up con las 4 fotografías */}
+            <div className="p-6 sm:p-8 space-y-5 flex-1">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Images className="w-4 h-4" style={{ color: activeMeta.color }} />
+                  <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-stone-800">
+                    Galería de Evidencias ({slides.length} Fotografías)
+                  </h4>
+                </div>
+                <span className="text-xs font-mono font-semibold text-stone-500">
+                  {currentSlideIndex + 1} de {slides.length}
+                </span>
+              </div>
+
+              {/* Fotografía Principal (clic para ver foto ampliada) */}
+              <div
+                onClick={() => openGalleryLightbox(currentSlideIndex)}
+                className="relative rounded-2xl overflow-hidden bg-stone-900 border border-stone-200 shadow-md aspect-16/10 group cursor-pointer"
+                title="Haz clic para ver la foto en tamaño completo"
+              >
+                <img
+                  src={currentSlide.src}
+                  alt={currentSlide.alt}
+                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  referrerPolicy="no-referrer"
+                />
+
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"
+                  aria-hidden="true"
+                />
+
+                <div className="absolute bottom-3.5 left-4 right-14 text-white z-10">
+                  <span
+                    className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm inline-block mb-1 text-white"
+                    style={{ backgroundColor: activeMeta.color }}
+                  >
+                    Foto {currentSlideIndex + 1} de {slides.length}
+                  </span>
+                  <h5 className="font-bold text-sm sm:text-base text-white drop-shadow-sm">
+                    {currentSlide.title}
+                  </h5>
+                  <p className="text-xs text-white/90 line-clamp-2 mt-0.5">
+                    {currentSlide.caption}
+                  </p>
+                </div>
+
+                {/* Botón de ampliar foto */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openGalleryLightbox(currentSlideIndex);
+                  }}
+                  className="absolute bottom-3.5 right-3.5 p-2 bg-black/75 hover:bg-black text-white rounded-lg border border-white/25 transition-transform active:scale-90 cursor-pointer shadow-md z-20"
+                  aria-label="Ampliar foto a pantalla completa"
+                >
+                  <Maximize2 className="w-4 h-4 text-white" />
+                </button>
+
+                {/* Flechas de navegación */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    prevSlide();
+                  }}
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 hover:bg-black/80 text-white transition-all cursor-pointer z-20"
+                  aria-label="Foto anterior"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    nextSlide();
+                  }}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 hover:bg-black/80 text-white transition-all cursor-pointer z-20"
+                  aria-label="Siguiente foto"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* 4 Miniaturas: al darle clic muestra esa foto y al volver a dar clic o tocar ampliar abre pantalla completa */}
+              <div className="space-y-1.5">
+                <p className="text-[11px] text-stone-500 font-medium">
+                  Haz clic en cualquier miniatura para verla, o toca la foto grande para ampliarla:
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  {slides.map((slide, idx) => {
+                    const isSelected = currentSlideIndex === idx;
+                    return (
+                      <button
+                        key={slide.src + idx}
+                        type="button"
+                        onClick={() => {
+                          if (isSelected) {
+                            openGalleryLightbox(idx);
+                          } else {
+                            setCurrentSlideIndex(idx);
+                          }
+                        }}
+                        className={`relative aspect-4/3 rounded-xl overflow-hidden border-2 transition-all cursor-pointer group ${
+                          isSelected
+                            ? 'ring-2 scale-[1.03] shadow-md'
+                            : 'border-stone-200 opacity-80 hover:opacity-100 hover:border-stone-400'
+                        }`}
+                        style={{
+                          borderColor: isSelected ? activeMeta.color : undefined,
+                        }}
+                        aria-label={`Ver foto ${idx + 1}: ${slide.title}`}
+                      >
+                        <img
+                          src={slide.src}
+                          alt={slide.alt}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                          referrerPolicy="no-referrer"
+                        />
+                        <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-black/75 text-white">
+                          {idx + 1}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Acciones del Pop-up */}
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3.5 border-t border-stone-100">
+                <button
+                  type="button"
+                  onClick={() => setIsPillarModalOpen(false)}
+                  className="w-full sm:w-auto px-5 py-2.5 text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 border border-stone-300 rounded-xl hover:bg-stone-50 transition-colors cursor-pointer"
+                >
+                  Cerrar
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsPillarModalOpen(false);
+                    navigateToPage('apoyanos');
+                  }}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 text-xs sm:text-sm font-bold text-white rounded-xl shadow-lg transition-transform active:scale-[0.98] cursor-pointer"
+                  style={{ backgroundColor: activeMeta.color }}
+                >
+                  <Heart className="w-4 h-4 fill-white" />
+                  <span>Apoyar este eje de acción</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Navegación tipo Breadcrumb */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
@@ -264,97 +615,149 @@ export const IniciativaSocialPage: React.FC = () => {
                 Es una <strong className="font-bold text-white">iniciativa social</strong> de la Iglesia En El Lugar Santísimo. Desde hace más de 10 años trabaja en Bocachica <strong className="font-bold text-white">brindando programas semanales para decenas de familias</strong>. Su misión es <strong className="font-bold text-white">romper ciclos de pobreza</strong> mediante:
               </p>
 
-              {/* Las 4 Barras de Colores con Iconos Independientes como Imágenes */}
-              <div className="flex flex-col gap-3.5 pt-2 max-w-md">
-                
-                {/* 1. EDUCACIÓN - Barra verde #00D014 */}
-                <button
-                  type="button"
-                  onClick={() => handlePillarChange('educacion')}
-                  className={`group w-full flex items-center justify-between px-6 py-4 rounded-full text-white font-black tracking-wider uppercase text-base sm:text-lg transition-all duration-200 cursor-pointer shadow-md ${
-                    activePillar === 'educacion'
-                      ? 'ring-4 ring-white/50 scale-[1.02] shadow-lg shadow-[#00D014]/40'
-                      : 'hover:brightness-110 active:scale-[0.99] opacity-95'
-                  }`}
-                  style={{ backgroundColor: '#00D014' }}
-                  aria-pressed={activePillar === 'educacion'}
-                >
-                  <span className="drop-shadow-xs">EDUCACIÓN</span>
-                  
-                  {/* Icono independiente como imagen SVG */}
-                  <img
-                    src="/assets/icons/icono_barra_educacion.svg"
-                    alt="Icono Educación"
-                    className="w-10 h-10 shrink-0 drop-shadow-sm transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-3"
-                  />
-                </button>
+              {/* Las 4 Barras de Colores con Iconos Independientes como Botones de Pop-up */}
+              <div className="space-y-3 pt-2 max-w-md">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#35D5C5]">
+                    Nuestros 4 Enfoques (haz clic para ver fotos):
+                  </span>
+                </div>
 
-                {/* 2. FAMILIA - Barra morada #7000FF */}
-                <button
-                  type="button"
-                  onClick={() => handlePillarChange('familia')}
-                  className={`group w-full flex items-center justify-between px-6 py-4 rounded-full text-white font-black tracking-wider uppercase text-base sm:text-lg transition-all duration-200 cursor-pointer shadow-md ${
-                    activePillar === 'familia'
-                      ? 'ring-4 ring-white/50 scale-[1.02] shadow-lg shadow-[#7000FF]/40'
-                      : 'hover:brightness-110 active:scale-[0.99] opacity-95'
-                  }`}
-                  style={{ backgroundColor: '#7000FF' }}
-                  aria-pressed={activePillar === 'familia'}
-                >
-                  <span className="drop-shadow-xs">FAMILIA</span>
+                <div className="flex flex-col gap-3.5">
                   
-                  {/* Icono independiente como imagen SVG */}
-                  <img
-                    src="/assets/icons/icono_barra_familia.svg"
-                    alt="Icono Familia"
-                    className="w-10 h-10 shrink-0 drop-shadow-sm transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-3"
-                  />
-                </button>
+                  {/* 1. EDUCACIÓN - Barra verde */}
+                  <button
+                    type="button"
+                    onClick={() => handlePillarChange('educacion')}
+                    className={`group w-full flex items-center justify-between px-6 py-3.5 rounded-full text-white font-black tracking-wider uppercase transition-all duration-200 cursor-pointer shadow-md ${
+                      isPillarModalOpen && activePillar === 'educacion'
+                        ? 'ring-4 ring-white/50 scale-[1.02] shadow-lg shadow-[#00D014]/40'
+                        : 'hover:brightness-110 active:scale-[0.99]'
+                    }`}
+                    style={{ background: 'linear-gradient(135deg, #00A511 0%, #00D014 100%)' }}
+                    aria-haspopup="dialog"
+                  >
+                    <div className="text-left">
+                      <span className="block text-[10px] font-bold tracking-widest text-white/90">
+                        ENFOQUE 1 · REFUERZO ESCOLAR
+                      </span>
+                      <span className="block text-lg sm:text-xl drop-shadow-xs leading-tight">
+                        EDUCACIÓN
+                      </span>
+                    </div>
+                    
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-[11px] font-bold tracking-wider bg-black/20 px-2.5 py-1 rounded-full hidden sm:inline">
+                        Ver fotos
+                      </span>
+                      <img
+                        src="/assets/icons/icono_barra_educacion.svg"
+                        alt="Icono Educación"
+                        className="w-10 h-10 shrink-0 drop-shadow-sm transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-3"
+                      />
+                    </div>
+                  </button>
 
-                {/* 3. BIENESTAR - Barra naranja #FF5A00 */}
-                <button
-                  type="button"
-                  onClick={() => handlePillarChange('bienestar')}
-                  className={`group w-full flex items-center justify-between px-6 py-4 rounded-full text-white font-black tracking-wider uppercase text-base sm:text-lg transition-all duration-200 cursor-pointer shadow-md ${
-                    activePillar === 'bienestar'
-                      ? 'ring-4 ring-white/50 scale-[1.02] shadow-lg shadow-[#FF5A00]/40'
-                      : 'hover:brightness-110 active:scale-[0.99] opacity-95'
-                  }`}
-                  style={{ backgroundColor: '#FF5A00' }}
-                  aria-pressed={activePillar === 'bienestar'}
-                >
-                  <span className="drop-shadow-xs">BIENESTAR</span>
-                  
-                  {/* Icono independiente como imagen SVG */}
-                  <img
-                    src="/assets/icons/icono_barra_bienestar.svg"
-                    alt="Icono Bienestar"
-                    className="w-10 h-10 shrink-0 drop-shadow-sm transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-3"
-                  />
-                </button>
+                  {/* 2. FAMILIA - Barra morada */}
+                  <button
+                    type="button"
+                    onClick={() => handlePillarChange('familia')}
+                    className={`group w-full flex items-center justify-between px-6 py-3.5 rounded-full text-white font-black tracking-wider uppercase transition-all duration-200 cursor-pointer shadow-md ${
+                      isPillarModalOpen && activePillar === 'familia'
+                        ? 'ring-4 ring-white/50 scale-[1.02] shadow-lg shadow-[#7000FF]/40'
+                        : 'hover:brightness-110 active:scale-[0.99]'
+                    }`}
+                    style={{ backgroundColor: '#7000FF' }}
+                    aria-haspopup="dialog"
+                  >
+                    <div className="text-left">
+                      <span className="block text-[10px] font-bold tracking-widest text-white/85">
+                        ENFOQUE 2 · HOGARES Y MADRES
+                      </span>
+                      <span className="block text-lg sm:text-xl drop-shadow-xs leading-tight">
+                        FAMILIA
+                      </span>
+                    </div>
+                    
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-[11px] font-bold tracking-wider bg-black/20 px-2.5 py-1 rounded-full hidden sm:inline">
+                        Ver fotos
+                      </span>
+                      <img
+                        src="/assets/icons/icono_barra_familia.svg"
+                        alt="Icono Familia"
+                        className="w-10 h-10 shrink-0 drop-shadow-sm transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-3"
+                      />
+                    </div>
+                  </button>
 
-                {/* 4. FE - Barra blanca #FFFFFF */}
-                <button
-                  type="button"
-                  onClick={() => handlePillarChange('fe')}
-                  className={`group w-full flex items-center justify-between px-6 py-4 rounded-full text-[#241F3C] font-black tracking-wider uppercase text-base sm:text-lg transition-all duration-200 cursor-pointer shadow-md ${
-                    activePillar === 'fe'
-                      ? 'ring-4 ring-[#00D014] scale-[1.02] shadow-lg shadow-white/30'
-                      : 'hover:bg-stone-100 active:scale-[0.99]'
-                  }`}
-                  style={{ backgroundColor: '#FFFFFF' }}
-                  aria-pressed={activePillar === 'fe'}
-                >
-                  <span>FE</span>
-                  
-                  {/* Icono independiente como imagen SVG */}
-                  <img
-                    src="/assets/icons/icono_barra_fe.svg"
-                    alt="Icono Fe"
-                    className="w-10 h-10 shrink-0 drop-shadow-sm transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-3"
-                  />
-                </button>
+                  {/* 3. BIENESTAR - Barra naranja */}
+                  <button
+                    type="button"
+                    onClick={() => handlePillarChange('bienestar')}
+                    className={`group w-full flex items-center justify-between px-6 py-3.5 rounded-full text-white font-black tracking-wider uppercase transition-all duration-200 cursor-pointer shadow-md ${
+                      isPillarModalOpen && activePillar === 'bienestar'
+                        ? 'ring-4 ring-white/50 scale-[1.02] shadow-lg shadow-[#FF5A00]/40'
+                        : 'hover:brightness-110 active:scale-[0.99]'
+                    }`}
+                    style={{ backgroundColor: '#FF5A00' }}
+                    aria-haspopup="dialog"
+                  >
+                    <div className="text-left">
+                      <span className="block text-[10px] font-bold tracking-widest text-white/90">
+                        ENFOQUE 3 · RECREACIÓN Y SALUD
+                      </span>
+                      <span className="block text-lg sm:text-xl drop-shadow-xs leading-tight">
+                        BIENESTAR
+                      </span>
+                    </div>
+                    
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-[11px] font-bold tracking-wider bg-black/20 px-2.5 py-1 rounded-full hidden sm:inline">
+                        Ver fotos
+                      </span>
+                      <img
+                        src="/assets/icons/icono_barra_bienestar.svg"
+                        alt="Icono Bienestar"
+                        className="w-10 h-10 shrink-0 drop-shadow-sm transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-3"
+                      />
+                    </div>
+                  </button>
 
+                  {/* 4. FE - Barra blanca */}
+                  <button
+                    type="button"
+                    onClick={() => handlePillarChange('fe')}
+                    className={`group w-full flex items-center justify-between px-6 py-3.5 rounded-full text-[#241F3C] font-black tracking-wider uppercase transition-all duration-200 cursor-pointer shadow-md ${
+                      isPillarModalOpen && activePillar === 'fe'
+                        ? 'ring-4 ring-[#00D014] scale-[1.02] shadow-lg shadow-white/30'
+                        : 'hover:bg-stone-100 active:scale-[0.99]'
+                    }`}
+                    style={{ backgroundColor: '#FFFFFF' }}
+                    aria-haspopup="dialog"
+                  >
+                    <div className="text-left">
+                      <span className="block text-[10px] font-bold tracking-widest text-[#241F3C]/70">
+                        ENFOQUE 4 · VALORES Y ORACIÓN
+                      </span>
+                      <span className="block text-lg sm:text-xl leading-tight">
+                        FE
+                      </span>
+                    </div>
+                    
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-[11px] font-bold tracking-wider bg-[#241F3C]/10 px-2.5 py-1 rounded-full hidden sm:inline">
+                        Ver fotos
+                      </span>
+                      <img
+                        src="/assets/icons/icono_barra_fe.svg"
+                        alt="Icono Fe"
+                        className="w-10 h-10 shrink-0 drop-shadow-sm transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-3"
+                      />
+                    </div>
+                  </button>
+
+                </div>
               </div>
 
             </div>
@@ -392,162 +795,6 @@ export const IniciativaSocialPage: React.FC = () => {
                   <span>Ampliar foto</span>
                 </button>
               </div>
-            </div>
-
-          </div>
-
-          {/* ========================================================================= */}
-          {/* SLIDER INDEPENDIENTE: 4 IMÁGENES PARA CADA UNO DE LOS 4 BOTONES           */}
-          {/* ========================================================================= */}
-          <div id="galeria-eje" className="mt-12 pt-10 border-t border-white/15 scroll-mt-24">
-            
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-              <div>
-                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00D014] mb-1">
-                  <span className="w-2 h-2 rounded-full bg-[#00D014] animate-pulse" />
-                  <span>Galería Activa del Eje:</span>
-                  <span className="text-white uppercase font-black">{activePillar}</span>
-                </div>
-                <h3 className="font-serif text-xl sm:text-2xl text-white font-normal">
-                  {activePillar === 'educacion' && 'Registro Fotográfico: Refuerzo Escolar y Tutorías (4 Fotos)'}
-                  {activePillar === 'familia' && `Registro Fotográfico: Familias y Hogares de Bocachica (${slides.length} Fotos)`}
-                  {activePillar === 'bienestar' && 'Registro Fotográfico: Recreación y Niños Saltando de Alegría (4 Fotos)'}
-                  {activePillar === 'fe' && `Registro Fotográfico: Niños en Oración y Fe Comunitaria (${slides.length} Fotos)`}
-                </h3>
-              </div>
-
-              {/* Controles de Navegación del Slider */}
-              <div className="flex items-center gap-3 self-end sm:self-auto">
-                <span className="text-xs text-white/70 font-mono">
-                  {currentSlideIndex + 1} / {slides.length}
-                </span>
-                
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={prevSlide}
-                    className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer disabled:opacity-30"
-                    aria-label="Foto anterior"
-                  >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={nextSlide}
-                    className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer disabled:opacity-30"
-                    aria-label="Siguiente foto"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Escenario Principal del Slider */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              
-              {/* Fotografía Destacada con Botón de Zoom (8 cols) */}
-              <div className="lg:col-span-8">
-                <div className="relative rounded-2xl overflow-hidden bg-stone-900 border border-white/15 aspect-16/10 sm:aspect-16/9 shadow-xl group">
-                  <img
-                    src={currentSlide.src}
-                    alt={currentSlide.alt}
-                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                    referrerPolicy="no-referrer"
-                  />
-
-                  {/* Degradado para texto superpuesto */}
-                  <div 
-                    className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none" 
-                    aria-hidden="true" 
-                  />
-
-                  {/* Texto de la diapositiva */}
-                  <div className="absolute bottom-4 left-4 right-16 text-white z-10">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#00D014] block mb-0.5">
-                      EJE {activePillar.toUpperCase()} · FOTOGRAFÍA {currentSlideIndex + 1} DE {slides.length}
-                    </span>
-                    <h4 className="font-bold text-sm sm:text-base text-white drop-shadow-md">
-                      {currentSlide.title}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-white/85 line-clamp-2 mt-0.5 drop-shadow-xs">
-                      {currentSlide.caption}
-                    </p>
-                  </div>
-
-                  {/* Botón de ampliar en la diapositiva */}
-                  <button
-                    type="button"
-                    onClick={() => openLightbox(currentSlide.src, currentSlide.alt, currentSlide.caption)}
-                    className="absolute bottom-4 right-4 p-2 bg-black/80 hover:bg-black text-white rounded-lg border border-white/20 transition-transform active:scale-90 cursor-pointer shadow-lg z-20"
-                    aria-label="Ampliar fotografía a pantalla completa"
-                  >
-                    <Maximize2 className="w-4 h-4 text-[#00D014]" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Panel Lateral: Miniaturas Interactivas y Llamada a Donar (4 cols) */}
-              <div className="lg:col-span-4 flex flex-col justify-between space-y-4">
-                
-                {/* Cuadro informativo según el pilar seleccionado */}
-                <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#00D014] block">
-                    {activePillar === 'educacion' && '4 Fotos de Educación'}
-                    {activePillar === 'familia' && `${slides.length} Fotos de Familias`}
-                    {activePillar === 'bienestar' && '4 Fotos de Niños Saltando'}
-                    {activePillar === 'fe' && `${slides.length} Fotos de Niños Orando`}
-                  </span>
-                  <p className="text-xs text-white/80 leading-relaxed">
-                    {activePillar === 'educacion' && 'Refuerzo escolar semanal, tutorías de lectura, matemáticas y materiales pedagógicos continuos en Bocachica.'}
-                    {activePillar === 'familia' && 'Hermanos protegidos en el hogar, madres recibiendo mercado familiar, padres presentes a la mesa y talleres comunitarios.'}
-                    {activePillar === 'bienestar' && 'Niños saltando y bailando con brazos en alto, dinámicas recreativas y espacios seguros de alegría y salud física.'}
-                    {activePillar === 'fe' && 'Niños en oración comunitaria, devoción sincera con manitas juntas, alabanza con música e instrucción en la Palabra.'}
-                  </p>
-                </div>
-
-                {/* 4 Miniaturas de selección directa */}
-                <div className="grid grid-cols-4 sm:grid-cols-4 lg:grid-cols-2 gap-2.5">
-                  {slides.map((slide, idx) => (
-                    <button
-                      key={slide.src + idx}
-                      type="button"
-                      onClick={() => setCurrentSlideIndex(idx)}
-                      className={`relative aspect-4/3 rounded-xl overflow-hidden border-2 transition-all cursor-pointer group ${
-                        currentSlideIndex === idx
-                          ? 'border-[#00D014] ring-2 ring-[#00D014]/40 scale-102'
-                          : 'border-white/20 hover:border-white/50 opacity-70 hover:opacity-100'
-                      }`}
-                      aria-label={`Ver foto ${idx + 1}: ${slide.title}`}
-                    >
-                      <img
-                        src={slide.src}
-                        alt={slide.alt}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                        referrerPolicy="no-referrer"
-                      />
-                      <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-black/70 text-white">
-                        {idx + 1}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-
-                {/* Botón directo a la donación oficial */}
-                <div className="pt-2">
-                  <a
-                    href={OFFICIAL_DONATION_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold uppercase tracking-wider text-white bg-[#00D014] hover:bg-[#00ba12] active:scale-[0.98] rounded-xl transition-all shadow-md shadow-[#00D014]/30 cursor-pointer"
-                  >
-                    <span>Apoyar este eje de acción</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
-                </div>
-
-              </div>
-
             </div>
 
           </div>
@@ -718,17 +965,16 @@ export const IniciativaSocialPage: React.FC = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0 w-full sm:w-auto">
-            {/* Redirección directa al portal de donación */}
-            <a
-              href={OFFICIAL_DONATION_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            {/* Redirección directa a la sección Apóyanos */}
+            <button
+              type="button"
+              onClick={() => navigateToPage('apoyanos')}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 text-sm sm:text-base font-bold uppercase tracking-wider text-white bg-[#FF6B5E] hover:bg-[#ff5747] active:scale-[0.98] rounded-xl shadow-lg shadow-[#FF6B5E]/30 transition-all cursor-pointer"
             >
               <Heart className="w-5 h-5 fill-white" />
               <span>DONA AHORA</span>
               <ArrowUpRight className="w-4 h-4" />
-            </a>
+            </button>
 
             <button
               type="button"

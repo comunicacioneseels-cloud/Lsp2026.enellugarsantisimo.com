@@ -3,7 +3,7 @@ import { ArrowRight, Heart, MapPin, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export const Hero: React.FC = () => {
-  const { language } = useApp();
+  const { language, navigateToPage } = useApp();
 
   return (
     <section id="hero" className="relative bg-[#2D2B50] text-white overflow-hidden">
@@ -48,13 +48,14 @@ export const Hero: React.FC = () => {
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12">
-              <a
-                href="#donar"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-base font-semibold text-white bg-[#FF6B5E] hover:bg-[#ff5747] active:scale-[0.98] rounded-xl shadow-lg shadow-[#FF6B5E]/25 transition-all whitespace-nowrap"
+              <button
+                type="button"
+                onClick={() => navigateToPage('apoyanos')}
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-base font-semibold text-white bg-[#FF6B5E] hover:bg-[#ff5747] active:scale-[0.98] rounded-xl shadow-lg shadow-[#FF6B5E]/25 transition-all whitespace-nowrap cursor-pointer"
               >
                 <Heart className="w-5 h-5 fill-white/80" />
                 <span>{language === 'es' ? 'Dona ahora' : 'Donate Now'}</span>
-              </a>
+              </button>
 
               <a
                 href="#nosotros"

@@ -196,16 +196,15 @@ export const Navbar: React.FC = () => {
             <span className="uppercase tracking-wider">{language === 'es' ? 'EN' : 'ES'}</span>
           </button>
 
-          {/* DONA AHORA ↗ (Coral Button linking to official donation portal) */}
-          <a
-            href={donationUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          {/* DONA AHORA ↗ (Coral Button navigating to Apóyanos section) */}
+          <button
+            type="button"
+            onClick={() => handleNav('apoyanos')}
             className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#FF6B5E] hover:bg-[#ff5747] active:scale-[0.98] rounded-xl shadow-md shadow-[#FF6B5E]/30 transition-all cursor-pointer whitespace-nowrap"
           >
             <span>{language === 'es' ? 'DONA AHORA' : 'DONATE NOW'}</span>
             <ArrowUpRight className="w-4 h-4" />
-          </a>
+          </button>
 
           {/* Mobile hamburger toggle */}
           <button
@@ -316,15 +315,14 @@ export const Navbar: React.FC = () => {
               <span>{language === 'es' ? 'EN' : 'ES'}</span>
             </button>
 
-            <a
-              href={donationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => handleNav('apoyanos')}
               className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold uppercase tracking-wider text-white bg-[#FF6B5E] hover:bg-[#ff5747] active:scale-[0.98] rounded-xl shadow-md transition-all cursor-pointer"
             >
               <span>{language === 'es' ? 'DONA AHORA' : 'DONATE NOW'}</span>
               <ArrowUpRight className="w-4 h-4" />
-            </a>
+            </button>
           </div>
         </div>
       )}

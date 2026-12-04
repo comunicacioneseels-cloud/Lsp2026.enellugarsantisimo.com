@@ -8,6 +8,7 @@ import {
   Copy,
   Check,
   Anchor,
+  Globe,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
@@ -102,7 +103,7 @@ export const DonationSection: React.FC = () => {
 
                 <div>
                   <h3 className="font-sans font-bold text-base sm:text-lg text-[#181534]">
-                    Zelle
+                    Zelle · Estados Unidos
                   </h3>
                   
                   <div className="flex items-center gap-3 mt-0.5">
@@ -139,7 +140,7 @@ export const DonationSection: React.FC = () => {
 
                 <div>
                   <h3 className="font-sans font-bold text-base sm:text-lg text-[#181534]">
-                    Cuenta de ahorros Bancolombia
+                    Cuenta de ahorros Bancolombia · Colombia
                   </h3>
 
                     <div className="flex items-center gap-3 mt-0.5">
@@ -171,7 +172,32 @@ export const DonationSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* CANAL 3: DONA CON TARJETA DE DÉBITO O CRÉDITO */}
+              {/* CANAL 3: DESDE LA UNIÓN EUROPEA O ESPAÑA */}
+              <div className="relative group">
+                <div className="absolute -left-[56px] sm:-left-[64px] top-0 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FF6554] text-white flex items-center justify-center shadow-md">
+                  <Globe className="w-5 h-5 sm:w-6 sm:h-6" />
+                </div>
+
+                <div>
+                  <h3 className="font-sans font-bold text-base sm:text-lg text-[#181534]">
+                    Desde la Unión Europea o España
+                  </h3>
+                  <p className="text-xs sm:text-sm text-stone-600 mt-0.5 font-normal">
+                    Aportes y transferencias internacionales desde Europa y España.
+                  </p>
+                  <a
+                    href={organizationInfo.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#FF6554] hover:underline mt-1"
+                  >
+                    <span>Solicitar datos para transferencia</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              {/* CANAL 4: DONA CON TARJETA DE DÉBITO O CRÉDITO */}
               <div className="relative group pt-1">
                 <div className="absolute -left-[56px] sm:-left-[64px] top-1.5 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FF6554] text-white flex items-center justify-center shadow-md">
                   <CreditCard className="w-5 h-5 sm:w-6 sm:h-6" />

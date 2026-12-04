@@ -111,6 +111,22 @@ export const TRANSLATIONS: Record<string, string> = {
   'Niños en oración comunitaria, devoción sincera con manitas juntas, alabanza con música e instrucción en la Palabra.':
     "Children in community prayer, sincere devotion, musical worship, and instruction in God's Word.",
   'Apoyar este eje de acción': 'Support this pillar',
+  'Toca cualquier eje para abrir su pop-up con sus 4 fotografías:':
+    'Tap any pillar to open its pop-up with 4 photos:',
+  'Nuestros 4 Enfoques (haz clic para ver fotos):':
+    'Our 4 Focus Pillars (click to view photos):',
+  'ENFOQUE 1 · REFUERZO ESCOLAR': 'FOCUS 1 · ACADEMIC SUPPORT',
+  'ENFOQUE 2 · HOGARES Y MADRES': 'FOCUS 2 · HOMES & MOTHERS',
+  'ENFOQUE 3 · RECREACIÓN Y SALUD': 'FOCUS 3 · RECREATION & HEALTH',
+  'ENFOQUE 4 · VALORES Y ORACIÓN': 'FOCUS 4 · VALUES & PRAYER',
+  'Enfoque Educativo y Refuerzo Escolar': 'Educational & Academic Support Focus',
+  'Enfoque Familiar y Protección del Hogar': 'Family & Home Protection Focus',
+  'Enfoque de Bienestar y Recreación': 'Wellness & Recreation Focus',
+  'Enfoque Espiritual y Valores de Fe': 'Spiritual & Faith Values Focus',
+  'Ver fotos': 'View photos',
+  'EJE DE ACCIÓN · LIVES SAVED PROJECT': 'ACTION PILLAR · LIVES SAVED PROJECT',
+  'Haz clic en cualquier miniatura para verla, o toca la foto grande para ampliarla:':
+    'Click any thumbnail to view it, or tap the large photo to enlarge it:',
 
   // Iniciativa Social Slides (Educación, Familia, Bienestar, Fe)
   'Motivación y Alegría Escolar': 'Motivation & School Joy',
@@ -636,8 +652,14 @@ export const TRANSLATIONS: Record<string, string> = {
   'Apoya a Lives Saved Project': 'Support Lives Saved Project',
   'Tu aporte ayuda a sostener educación, bienestar y oportunidades para las familias de Bocachica.':
     'Your contribution helps sustain education, well-being, and opportunities for families in Bocachica.',
+  'Zelle · Estados Unidos': 'Zelle · United States',
   'Ministerio Internacional En El Lugar Santísimo': 'En El Lugar Santísimo International Ministry',
+  'Cuenta de ahorros Bancolombia · Colombia': 'Bancolombia Savings Account · Colombia',
   'Cuenta de ahorros Bancolombia': 'Bancolombia Savings Account',
+  'Desde la Unión Europea o España': 'From the European Union or Spain',
+  'Aportes y transferencias internacionales desde Europa y España.':
+    'International contributions and bank transfers from Europe and Spain.',
+  'Solicitar datos para transferencia': 'Request transfer details',
   'Iglesia Comunidad Cristiano Carismática La Esperanza':
     'La Esperanza Christian Charismatic Community Church',
   'Dona con tarjeta de débito o crédito': 'Donate with debit or credit card',
@@ -695,6 +717,19 @@ const PILLAR_EN_MAP: Record<string, string> = {
 };
 
 function translateDynamicPattern(normalized: string): string | null {
+  // "ENFOQUE 1 DE 4 · EJE DE ACCIÓN"
+  const enfMatch = normalized.match(/^ENFOQUE\s+(\d+)\s+DE\s+(\d+)\s*·\s*EJE DE ACCIÓN$/i);
+  if (enfMatch) {
+    return `FOCUS ${enfMatch[1]} OF ${enfMatch[2]} · ACTION PILLAR`;
+  }
+
+  // "1. EDUCACIÓN" / "2. FAMILIA" / "3. BIENESTAR" / "4. FE"
+  const tabMatch = normalized.match(/^(\d+)\.\s*(EDUCACIÓN|EDUCACION|FAMILIA|BIENESTAR|FE)$/i);
+  if (tabMatch) {
+    const translatedPillar = PILLAR_EN_MAP[tabMatch[2].toUpperCase()] || tabMatch[2].toUpperCase();
+    return `${tabMatch[1]}. ${translatedPillar}`;
+  }
+
   // "PROGRAMA 1 DE 7 · Educación"
   const progMatch = normalized.match(/^PROGRAMA\s+(\d+)\s+DE\s+(\d+)\s*·\s*(.+)$/i);
   if (progMatch) {
